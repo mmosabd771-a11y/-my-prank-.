@@ -1,9 +1,30 @@
 <!DOCTYPE html>
 <html>
-<body style="background:white; margin:0; cursor:none; height:100vh; display:flex; align-items:center; justify-content:center;" onclick="document.documentElement.requestFullscreen(); document.getElementById('s').play();">
-    <h1 style="font-family:sans-serif;">خطأ في النظام... جاري الفحص</h1>
+<head>
+    <title>تحميل الملف...</title>
+</head>
+<body style="background:black; color:white; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; font-family:sans-serif;" id="mainBody">
+    
+    <div id="msg" style="text-align:center; cursor:pointer;">
+        <h1>جاري فحص النظام...</h1>
+        <p>(اضغط هنا لبدء الفحص)</p>
+    </div>
+
     <audio id="s" loop>
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
+
+    <script>
+        document.getElementById('mainBody').addEventListener('click', function() {
+            // تفعيل ملء الشاشة
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+            // تشغيل الصوت
+            document.getElementById('s').play();
+            // تغيير النص
+            document.getElementById('msg').innerHTML = "<h1>خطأ فادح: تم كشف الاختراق!</h1>";
+        });
+    </script>
 </body>
 </html>
